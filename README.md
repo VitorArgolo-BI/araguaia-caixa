@@ -4,7 +4,7 @@
 
 Análise de dois anos do financeiro da Distribuidora Araguaia Alimentos, uma empresa fictícia de Goiânia: 160 clientes, 37,7 mil títulos a receber e 1,6 mil contas a pagar. Empresas, pessoas e dados são fictícios, e qualquer semelhança de nome é coincidência.
 
-![Ponte do caixa de 2025](imagens/01-ponte-do-caixa.png)
+![Prévia da página Visão executiva do painel](imagens/painel-1-visao-executiva.png)
 
 ## O problema
 
@@ -33,9 +33,23 @@ A distribuidora vende bem, mas falta dinheiro para pagar as contas. As perguntas
 - **Cinco clientes concentram 68% da inadimplência.** Eles devem R$ 289 mil dos R$ 423 mil vencidos há mais de 30 dias.
 - **A empresa continuou vendendo para quem não pagava.** Foram R$ 2,1 milhões em vendas a 16 clientes que já tinham pelo menos R$ 5 mil vencidos há mais de 30 dias.
 
+![Ponte do caixa de 2025](imagens/01-ponte-do-caixa.png)
+
 ![Prazos médios de recebimento e pagamento](imagens/03-prazos-medios.png)
 
 ![Saldo diário da conta](imagens/02-saldo-diario.png)
+
+## O painel
+
+São 4 páginas com a mesma identidade: a faixa azul-marinho mostra o caixa como o nível de um rio, o vinho marca perda e alerta, e o dourado destaca o caixa.
+
+| Prazos | Inadimplência |
+| --- | --- |
+| ![Prévia da página Prazos](imagens/painel-2-prazos.png) | ![Prévia da página Inadimplência](imagens/painel-3-inadimplencia.png) |
+
+![Prévia da página Previsão e ações](imagens/painel-4-previsao-e-acoes.png)
+
+As imagens do painel são prévias do layout, montadas com os números deste projeto. Não são capturas do Power BI Desktop, onde fontes e espaçamentos podem variar um pouco.
 
 ## O que deve acontecer em janeiro
 
@@ -70,7 +84,7 @@ As estimativas supõem o mesmo volume de vendas e compras de 2025. O prazo maior
 2. **Conferência com o banco:** o caixa calculado pelos títulos bate com o extrato no fim dos 24 meses. Foi essa conferência que confirmou a correção das 9 datas.
 3. **Consultas (SQL):** 8 perguntas de negócio em SQLite, com CTE, LAG, ROW_NUMBER, soma acumulada e consulta recursiva.
 4. **Previsão (Python):** chance de pagamento por dia de atraso, calculada para três grupos de clientes.
-5. **Modelo e painel (Power BI):** 2 tabelas fato principais, com relacionamentos ativos e inativos para as datas, 30 medidas DAX e 4 páginas.
+5. **Modelo e painel (Power BI):** 2 tabelas fato principais, com relacionamentos ativos e inativos para as datas, 73 medidas DAX e 4 páginas.
 
 As decisões de tratamento estão comentadas em [`scripts/montar_sqlite.py`](scripts/montar_sqlite.py) e nas etapas do Power Query. Usei IA como apoio na construção do código e do painel.
 
@@ -84,7 +98,7 @@ sql/             8 consultas, uma por pergunta de negócio
 powerbi/         projeto do Power BI (.pbip), com modelo e relatório em texto
 scripts/         geração da base, limpeza, previsão, gráficos e conferência
 docs/            números de conferência entre SQL e Power BI
-imagens/         gráficos deste README
+imagens/         prévias do painel e gráficos deste README
 ```
 
 ## Como abrir o painel

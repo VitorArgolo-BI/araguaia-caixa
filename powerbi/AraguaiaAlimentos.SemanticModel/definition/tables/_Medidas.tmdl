@@ -13,10 +13,10 @@ table _Medidas
 		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
 		displayFolder: 1 Vendas e resultado
 
-	/// Vendas do mesmo período do ano anterior. Exige um único ano no filtro.
+	/// Vendas do mesmo período do ano anterior. Só a partir de 2025, porque a base de 2023 é parcial.
 	measure 'Vendas Ano Anterior' =
 			IF (
-			    HASONEVALUE ( dCalendario[Ano] ),
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
 			    CALCULATE ( [Vendas], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
 			)
 		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
@@ -303,6 +303,320 @@ table _Medidas
 			    SaldoInicial + FluxoAcumulado
 		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
 		displayFolder: 5 Previsão
+
+	/// Resultado no mesmo ponto do ano anterior.
+	measure 'Resultado Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Resultado], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 6 Comparação
+
+	/// Variação do resultado sobre o ano anterior.
+	measure 'Resultado Var %' =
+			DIVIDE ( [Resultado] - [Resultado Ano Anterior], [Resultado Ano Anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Comparação
+
+	/// Saldo de Caixa no mesmo ponto do ano anterior.
+	measure 'Caixa Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Saldo de Caixa], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 6 Comparação
+
+	/// A Receber em Aberto no mesmo ponto do ano anterior.
+	measure 'A Receber Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [A Receber em Aberto], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 6 Comparação
+
+	/// Variação da carteira em aberto sobre o ano anterior.
+	measure 'A Receber Var %' =
+			DIVIDE ( [A Receber em Aberto] - [A Receber Ano Anterior], [A Receber Ano Anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Comparação
+
+	/// Vencido no mesmo ponto do ano anterior.
+	measure 'Vencido Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Vencido], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 6 Comparação
+
+	/// Vencido há mais de 30 dias no mesmo ponto do ano anterior.
+	measure 'Vencido +30 Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Vencido há mais de 30 dias], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 6 Comparação
+
+	/// Inadimplência % no mesmo ponto do ano anterior.
+	measure 'Inadimplência Ano Anterior %' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Inadimplência %], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Comparação
+
+	/// Diferença em pontos percentuais. Arredonda antes de subtrair, para bater com os percentuais mostrados.
+	measure 'Inadimplência Var p.p.' =
+			IF ( NOT ISBLANK ( [Inadimplência Ano Anterior %] ), 100 * ( ROUND ( [Inadimplência %], 3 ) - ROUND ( [Inadimplência Ano Anterior %], 3 ) ) )
+		formatString: +0.0" p.p.";-0.0" p.p.";0.0" p.p."
+		displayFolder: 6 Comparação
+
+	/// Dias com Caixa Negativo no mesmo ponto do ano anterior.
+	measure 'Dias Negativos Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Dias com Caixa Negativo], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: #,0
+		displayFolder: 6 Comparação
+
+	/// Diferença na quantidade de dias negativos.
+	measure 'Dias Negativos Var' =
+			IF ( NOT ISBLANK ( [Dias Negativos Ano Anterior] ), [Dias com Caixa Negativo] - [Dias Negativos Ano Anterior] )
+		formatString: +#,0;-#,0;0
+		displayFolder: 6 Comparação
+
+	/// Prazo Médio de Recebimento no mesmo ponto do ano anterior.
+	measure 'Recebimento Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Prazo Médio de Recebimento], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 6 Comparação
+
+	/// Prazo Médio de Pagamento no mesmo ponto do ano anterior.
+	measure 'Pagamento Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Prazo Médio de Pagamento], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 6 Comparação
+
+	/// Dias Financiados no mesmo ponto do ano anterior.
+	measure 'Dias Financiados Ano Anterior' =
+			IF (
+			    SELECTEDVALUE ( dCalendario[Ano] ) > 2024,
+			    CALCULATE ( [Dias Financiados], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 6 Comparação
+
+	/// Prazo dado aos clientes, na média de 2024.
+	measure 'Prazo de Venda 2024' =
+			CALCULATE ( [Prazo Contratado de Venda], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = 2024 )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Prazo dado aos clientes, na média de 2025.
+	measure 'Prazo de Venda 2025' =
+			CALCULATE ( [Prazo Contratado de Venda], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = 2025 )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Dias a mais ou a menos dados aos clientes.
+	measure 'Mudança no Prazo de Venda' =
+			[Prazo de Venda 2025] - [Prazo de Venda 2024]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Prazo recebido dos fornecedores, na média de 2024.
+	measure 'Prazo de Compra 2024' =
+			CALCULATE ( [Prazo Contratado de Compra], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = 2024 )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Prazo recebido dos fornecedores, na média de 2025.
+	measure 'Prazo de Compra 2025' =
+			CALCULATE ( [Prazo Contratado de Compra], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = 2025 )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Dias a mais ou a menos recebidos dos fornecedores.
+	measure 'Mudança no Prazo de Compra' =
+			[Prazo de Compra 2025] - [Prazo de Compra 2024]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Vendas de 2025, sem depender do filtro de ano.
+	measure 'Vendas 2025' =
+			CALCULATE ( [Vendas], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = 2025 )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Vendas e resultado
+
+	/// Compras de 2025, sem depender do filtro de ano.
+	measure 'Compras 2025' =
+			CALCULATE ( [Compras e Despesas], REMOVEFILTERS ( dCalendario ), dCalendario[Ano] = 2025 )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Vendas e resultado
+
+	/// Vencido há mais de 30 dias, só para os 5 clientes que mais devem.
+	measure 'Vencido dos 5 Maiores' =
+			VAR Posicao =
+			    RANKX ( ALLSELECTED ( dClientes ), [Vencido há mais de 30 dias],, DESC )
+			RETURN
+			    IF ( HASONEVALUE ( dClientes[Cliente] ) && Posicao <= 5, [Vencido há mais de 30 dias] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Carteira e inadimplência
+
+	/// O que deve entrar menos as contas já lançadas.
+	measure 'Diferença da Semana' =
+			[Previsto pelo Comportamento] - [Contas a Pagar Lançadas]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5 Previsão
+
+	/// Parte positiva do saldo, para o gráfico de nível do caixa.
+	measure 'Caixa Acima de Zero' =
+			MAX ( [Saldo de Caixa], 0 )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 7 Aparência
+
+	/// Parte negativa do saldo, para o gráfico de nível do caixa.
+	measure 'Caixa Abaixo de Zero' =
+			MIN ( [Saldo de Caixa], 0 )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 7 Aparência
+
+	/// Marca no gráfico o dia em que os supermercados ganharam prazo.
+	measure 'Mudança de Prazo' =
+			IF ( MAX ( dCalendario[Data] ) = DATE ( 2025, 2, 3 ), [Saldo de Caixa] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: caixa no ano anterior.
+	measure 'Texto Caixa' =
+			VAR Anterior = [Caixa Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & IF ( ABS ( Anterior ) >= 1000000, "R$ " & FORMAT ( Anterior / 1000000, "0.00", "pt-BR" ) & " mi", "R$ " & FORMAT ( Anterior / 1000, "#,0", "pt-BR" ) & " mil" ) )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: vendas no ano anterior.
+	measure 'Texto Vendas' =
+			VAR Anterior = [Vendas Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & IF ( ABS ( Anterior ) >= 1000000, "R$ " & FORMAT ( Anterior / 1000000, "0.00", "pt-BR" ) & " mi", "R$ " & FORMAT ( Anterior / 1000, "#,0", "pt-BR" ) & " mil" ) )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: resultado no ano anterior.
+	measure 'Texto Resultado' =
+			VAR Anterior = [Resultado Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & IF ( ABS ( Anterior ) >= 1000000, "R$ " & FORMAT ( Anterior / 1000000, "0.00", "pt-BR" ) & " mi", "R$ " & FORMAT ( Anterior / 1000, "#,0", "pt-BR" ) & " mil" ) )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: carteira no ano anterior.
+	measure 'Texto A Receber' =
+			VAR Anterior = [A Receber Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & IF ( ABS ( Anterior ) >= 1000000, "R$ " & FORMAT ( Anterior / 1000000, "0.00", "pt-BR" ) & " mi", "R$ " & FORMAT ( Anterior / 1000, "#,0", "pt-BR" ) & " mil" ) )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: vencido no ano anterior.
+	measure 'Texto Vencido' =
+			VAR Anterior = [Vencido Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & IF ( ABS ( Anterior ) >= 1000000, "R$ " & FORMAT ( Anterior / 1000000, "0.00", "pt-BR" ) & " mi", "R$ " & FORMAT ( Anterior / 1000, "#,0", "pt-BR" ) & " mil" ) )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: vencido há mais de 30 dias no ano anterior.
+	measure 'Texto Vencido +30' =
+			VAR Anterior = [Vencido +30 Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & IF ( ABS ( Anterior ) >= 1000000, "R$ " & FORMAT ( Anterior / 1000000, "0.00", "pt-BR" ) & " mi", "R$ " & FORMAT ( Anterior / 1000, "#,0", "pt-BR" ) & " mil" ) )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: inadimplência no ano anterior.
+	measure 'Texto Inadimplência' =
+			VAR Anterior = [Inadimplência Ano Anterior %]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & FORMAT ( Anterior, "0.0%", "pt-BR" ) )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: dias no negativo no ano anterior.
+	measure 'Texto Dias Negativos' =
+			VAR Anterior = [Dias Negativos Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & Anterior )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: prazo de recebimento no ano anterior.
+	measure 'Texto Recebimento' =
+			VAR Anterior = [Recebimento Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & FORMAT ( Anterior, "0.0", "pt-BR" ) & " dias" )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: prazo de pagamento no ano anterior.
+	measure 'Texto Pagamento' =
+			VAR Anterior = [Pagamento Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & FORMAT ( Anterior, "0.0", "pt-BR" ) & " dias" )
+		displayFolder: 7 Aparência
+
+	/// Texto de apoio do cartão: dias financiados no ano anterior.
+	measure 'Texto Dias Financiados' =
+			VAR Anterior = [Dias Financiados Ano Anterior]
+			VAR AnoAnterior = SELECTEDVALUE ( dCalendario[Ano] ) - 1
+			RETURN
+			    IF ( ISBLANK ( Anterior ), "Sem ano anterior", AnoAnterior & ": " & FORMAT ( Anterior, "0.0", "pt-BR" ) & " dias" )
+		displayFolder: 7 Aparência
+
+	/// Quanto maior o atraso, mais forte o vinho.
+	measure 'Cor da Faixa' =
+			SWITCH ( SELECTEDVALUE ( dFaixa[Ordem] ), 1, "#10213F", 2, "#D8A73C", 3, "#D27A89", 4, "#C2475D", "#B0213B" )
+		displayFolder: 7 Aparência
+
+	/// Vinho quando a inadimplência passa de 4%.
+	measure 'Cor da Inadimplência' =
+			IF ( [Inadimplência %] > 0.04, "#B0213B", "#AAB5C7" )
+		displayFolder: 7 Aparência
+
+	/// Vinho quando o cliente deve mais que o limite de crédito.
+	measure 'Cor do Limite' =
+			IF (
+			    HASONEVALUE ( dClientes[Cliente] )
+			        && NOT ISBLANK ( MAX ( dClientes[Limite de Crédito] ) )
+			        && [A Receber em Aberto] > MAX ( dClientes[Limite de Crédito] ),
+			    "#B0213B",
+			    "#14203A"
+			)
+		displayFolder: 7 Aparência
+
+	/// Vinho quando o prazo mudou um dia ou mais.
+	measure 'Cor da Mudança de Venda' =
+			IF ( ABS ( [Mudança no Prazo de Venda] ) >= 1, "#B0213B", "#14203A" )
+		displayFolder: 7 Aparência
+
+	/// Vinho quando o prazo mudou um dia ou mais.
+	measure 'Cor da Mudança de Compra' =
+			IF ( ABS ( [Mudança no Prazo de Compra] ) >= 1, "#B0213B", "#14203A" )
+		displayFolder: 7 Aparência
 
 	column Auxiliar
 		dataType: string

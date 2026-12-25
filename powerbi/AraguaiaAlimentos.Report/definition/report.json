@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "AraguaiaAlimentos-7c1e4a92.json",
+      "name": "AraguaiaAlimentos-5f2c9d41.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -37,9 +37,29 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "AraguaiaAlimentos-7c1e4a92.json",
-          "path": "AraguaiaAlimentos-7c1e4a92.json",
+          "name": "AraguaiaAlimentos-5f2c9d41.json",
+          "path": "AraguaiaAlimentos-5f2c9d41.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "fundo-visao-executiva-32023036090387.png",
+          "path": "fundo-visao-executiva-32023036090387.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-prazos-140575194104412.png",
+          "path": "fundo-prazos-140575194104412.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-inadimplencia-176890163079871.png",
+          "path": "fundo-inadimplencia-176890163079871.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-previsao-170160816161170.png",
+          "path": "fundo-previsao-170160816161170.png",
+          "type": "Image"
         }
       ]
     }

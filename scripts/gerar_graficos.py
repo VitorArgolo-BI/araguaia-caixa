@@ -18,12 +18,14 @@ from matplotlib.ticker import FuncFormatter
 RAIZ = Path(__file__).resolve().parent.parent
 IMAGENS = RAIZ / "imagens"
 IMAGENS.mkdir(exist_ok=True)
-AZUL, LARANJA, CINZA, TEXTO, APOIO = "#257DE0", "#F47230", "#A3A3A3", "#191919", "#5F5F5F"
+# Mesmas cores do painel: azul-rio, vinho, cinza, dourado e azul-marinho
+AZUL, VINHO, CINZA, DOURADO, MARINHO = "#2A66AE", "#B0213B", "#AAB5C7", "#D8A73C", "#10213F"
+TEXTO, APOIO = "#14203A", "#56627A"
 
 plt.rcParams.update({
     "font.size": 11, "text.color": TEXTO, "axes.labelcolor": APOIO, "xtick.color": APOIO, "ytick.color": APOIO,
-    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#CFCFCF",
-    "axes.grid": True, "grid.color": "#ECECEC", "axes.axisbelow": True,
+    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#C3CBD8",
+    "axes.grid": True, "grid.color": "#E4E8EF", "axes.axisbelow": True,
 })
 
 
@@ -59,12 +61,12 @@ final = sum(v for _, v in etapas)
 fig, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
 nivel = 0
 for i, (nome, v) in enumerate(etapas):
-    ax.bar(i, v / 1000, bottom=nivel / 1000, width=0.6, color=CINZA if i == 0 else AZUL if v > 0 else LARANJA)
+    ax.bar(i, v / 1000, bottom=nivel / 1000, width=0.6, color=MARINHO if i == 0 else AZUL if v > 0 else VINHO)
     topo = max(nivel, nivel + v) / 1000
     ax.text(i, topo + 35, ("+" if i and v > 0 else "") + br(v / 1000), ha="center", fontweight="bold")
     nivel += v
     ax.plot([i + 0.3, i + 0.7], [nivel / 1000] * 2, color=APOIO, lw=1)
-ax.bar(4, final / 1000, width=0.6, color=CINZA)
+ax.bar(4, final / 1000, width=0.6, color=MARINHO)
 ax.text(4, final / 1000 + 35, br(final / 1000), ha="center", fontweight="bold")
 ax.set_xticks(range(5), [n for n, _ in etapas] + ["Caixa em\n31/12/2025"])
 ax.set_ylim(0, 2250)
@@ -78,7 +80,7 @@ dias = pd.date_range("2024-01-01", "2025-12-31")
 saldo = (inicial + movimento.groupby("dia")["valor"].sum().reindex(dias, fill_value=0).cumsum()) / 1000
 fig, ax = plt.subplots(figsize=(9, 4.3), layout="constrained")
 ax.plot(dias, saldo, color=AZUL, lw=1.6)
-ax.fill_between(dias, saldo, 0, where=saldo < 0, color=LARANJA, alpha=0.6, lw=0)
+ax.fill_between(dias, saldo, 0, where=saldo < 0, color=VINHO, alpha=0.6, lw=0)
 ax.axhline(0, color=APOIO, lw=1)
 ax.axvline(pd.Timestamp("2025-02-03"), color=APOIO, lw=1, ls=":")
 ax.text(pd.Timestamp("2025-02-10"), 1480, "Fev e mar de 2025:\nmudança dos prazos", color=APOIO, va="top")
@@ -93,11 +95,11 @@ salvar(fig, f"A conta ficou negativa em {(saldo < 0).sum()} dias de 2025", "02-s
 # 3. Prazo de recebimento e de pagamento
 rotulos = [f"{d[5:7]}/{d[2:4]}" for d in prazos["fim_do_trimestre"]]
 fig, ax = plt.subplots(figsize=(9, 4.3), layout="constrained")
-for coluna, cor, nome in [("prazo_recebimento", LARANJA, "Recebe em"), ("prazo_pagamento", AZUL, "Paga em")]:
+for coluna, cor, nome in [("prazo_recebimento", VINHO, "Recebe em"), ("prazo_pagamento", AZUL, "Paga em")]:
     ax.plot(rotulos, prazos[coluna], color=cor, lw=2, marker="o", ms=6)
     ax.annotate(f"{nome}\n{br(prazos[coluna].iloc[-1], 1)} dias", (8, prazos[coluna].iloc[-1]), xytext=(12, 0), textcoords="offset points", va="center")
 ax.fill_between(rotulos, prazos["prazo_recebimento"], prazos["prazo_pagamento"],
-                where=prazos["prazo_recebimento"] > prazos["prazo_pagamento"], interpolate=True, color=LARANJA, alpha=0.12, lw=0)
+                where=prazos["prazo_recebimento"] > prazos["prazo_pagamento"], interpolate=True, color=VINHO, alpha=0.12, lw=0)
 ax.set_ylim(0, 50)
 ax.set_xlim(-0.3, 9.2)
 ax.set_xlabel("Fim do trimestre")
@@ -109,7 +111,7 @@ p = projecao.head(6)
 fig, ax = plt.subplots(figsize=(9, 4.3), layout="constrained")
 for desloc, coluna, cor, nome in [(-0.27, "previsto_vencimento", CINZA, "A receber, pelo vencimento"),
                                   (0, "previsto_comportamento", AZUL, "A receber, pelo comportamento"),
-                                  (0.27, "contas_a_pagar", LARANJA, "Contas a pagar já lançadas")]:
+                                  (0.27, "contas_a_pagar", DOURADO, "Contas a pagar já lançadas")]:
     ax.bar(p["semana"] + desloc, p[coluna] / 1000, width=0.25, color=cor, label=nome)
 ax.set_xticks(p["semana"], [f"Semana {s}\n{i[8:10]}/{i[5:7]}" for s, i in zip(p["semana"], p["inicio_semana"])])
 ax.set_ylabel("R$ mil")
