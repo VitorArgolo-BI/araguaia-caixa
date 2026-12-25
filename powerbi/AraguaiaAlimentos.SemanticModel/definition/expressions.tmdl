@@ -1,5 +1,5 @@
-/// Pasta dados do projeto: no GitHub ou no computador, terminada em barra. Ex.: C:\Projetos\inadimplencia-fluxo-de-caixa\dados\
-expression FonteDados = "https://raw.githubusercontent.com/VitorArgolo-BI/inadimplencia-fluxo-de-caixa/main/dados/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+/// Pasta dados do projeto: no GitHub ou no computador, terminada em barra. Ex.: C:\Projetos\araguaia-caixa\dados\
+expression FonteDados = "https://raw.githubusercontent.com/VitorArgolo-BI/araguaia-caixa/main/dados/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
 /// Lê o conteúdo de um CSV no padrão brasileiro (separador ponto e vírgula, UTF-8) e promove o cabeçalho.
 expression fnLerCsv =
