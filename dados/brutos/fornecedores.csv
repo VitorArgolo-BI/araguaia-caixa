@@ -1,0 +1,18 @@
+﻿cod_fornecedor;nome_fornecedor;cnpj;categoria;cidade
+F01;Cerealista Vale do Araguaia;10.860.791/7000-180;Mercadorias;Rio Verde
+F02;Óleos Planalto Verde;10.864.513/0000-113;Mercadorias;Itumbiara
+F03;Laticínios Serra Azul;10.868.234/3000-193;Mercadorias;Piracanjuba
+F04;Moinho Boa Safra;10.871.955/6000-119;Mercadorias;Anápolis
+F05;Açúcar Rio dos Bois;10.875.676/9000-199;Mercadorias;Goianésia
+F06;Frigorífico Campo Largo de Goiás;10.879.398/2000-167;Mercadorias;Goiânia
+F07;Conservas do Meia Ponte;10.883.119/5000-107;Mercadorias;Nerópolis
+F08;Café Alto da Serra;10.886.840/8000-103;Mercadorias;Goiânia
+F09;Massas Bela Mesa;10.890.562/1000-187;Mercadorias;Aparecida de Goiânia
+F10;Bebidas Fonte Clara;10.894.283/4000-157;Mercadorias;Anápolis
+F11;Folha de Pagamento;;Folha e Encargos;Goiânia
+F12;Transportes Rota Centro;10.901.726/0000-179;Frete;Goiânia
+F13;Tributos sobre Vendas;;Impostos;Goiânia
+F14;Galpão Logístico Santa Rita;10.909.168/6000-119;Ocupação e Energia;Aparecida de Goiânia
+F15;Serviços Administrativos Integra;10.912.889/9000-144;Administrativo;Goiânia
+F16;Banco Conta Garantida;10.916.611/2000-163;Juros Bancários;Goiânia
+F17;Sócios;;Distribuição de Lucros;Goiânia

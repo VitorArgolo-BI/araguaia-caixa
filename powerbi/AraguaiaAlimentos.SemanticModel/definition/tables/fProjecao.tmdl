@@ -1,0 +1,50 @@
+/// Previsão de 13 semanas calculada em Python (scripts/prever_recebimentos.py).
+table fProjecao
+
+	column Semana
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Semana
+
+	column 'Início da Semana'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Início da Semana
+
+	column 'Previsto Vencimento'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Previsto Vencimento
+
+	column 'Previsto Comportamento'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Previsto Comportamento
+
+	column 'Contas a Pagar'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Contas a Pagar
+
+	partition fProjecao = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv(arqProjecao),
+				    Convertida = Table.TransformColumns(Fonte, {
+				        {"inicio_semana", fnData, type date}, {"previsto_vencimento", fnValor, type number},
+				        {"previsto_comportamento", fnValor, type number}, {"contas_a_pagar", fnValor, type number}}),
+				    TiposDefinidos = Table.TransformColumnTypes(Convertida, {{"semana", Int64.Type}}),
+				    NomesAmigaveis = Table.RenameColumns(TiposDefinidos, {
+				        {"semana", "Semana"}, {"inicio_semana", "Início da Semana"}, {"previsto_vencimento", "Previsto Vencimento"},
+				        {"previsto_comportamento", "Previsto Comportamento"}, {"contas_a_pagar", "Contas a Pagar"}})
+				in
+				    NomesAmigaveis

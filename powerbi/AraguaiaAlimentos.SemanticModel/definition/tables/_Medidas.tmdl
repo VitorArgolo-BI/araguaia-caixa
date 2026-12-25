@@ -1,0 +1,319 @@
+/// Tabela auxiliar que reúne todas as medidas do relatório.
+table _Medidas
+
+	/// Último dia do período filtrado, limitado à data da exportação. As medidas de saldo usam esta data.
+	measure 'Data Base' =
+			MIN ( MAX ( dCalendario[Data] ), DATE ( 2025, 12, 31 ) )
+		formatString: dd/mm/yyyy
+		displayFolder: 2 Caixa
+
+	/// Valor das notas emitidas no período, sem as canceladas.
+	measure Vendas =
+			SUM ( fReceber[Valor] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Vendas e resultado
+
+	/// Vendas do mesmo período do ano anterior. Exige um único ano no filtro.
+	measure 'Vendas Ano Anterior' =
+			IF (
+			    HASONEVALUE ( dCalendario[Ano] ),
+			    CALCULATE ( [Vendas], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Vendas e resultado
+
+	/// Crescimento das vendas sobre o ano anterior.
+	measure 'Vendas Var %' =
+			DIVIDE ( [Vendas] - [Vendas Ano Anterior], [Vendas Ano Anterior] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Vendas e resultado
+
+	/// Soma das vendas de janeiro até o período mostrado.
+	measure 'Vendas Acumuladas no Ano' =
+			TOTALYTD ( [Vendas], dCalendario[Data] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Vendas e resultado
+
+	/// Compras, despesas e distribuição de lucros lançadas no período.
+	measure 'Compras e Despesas' =
+			SUM ( fPagar[Valor] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Vendas e resultado
+
+	/// Vendas menos compras e despesas do período, pagas ou não.
+	measure Resultado =
+			[Vendas] - [Compras e Despesas]
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 1 Vendas e resultado
+
+	/// Dinheiro que entrou no período. Usa a data de pagamento no lugar da data de emissão.
+	measure Recebimentos =
+			CALCULATE (
+			    SUM ( fReceber[Valor] ),
+			    USERELATIONSHIP ( fReceber[Data de Pagamento], dCalendario[Data] )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 2 Caixa
+
+	/// Dinheiro que saiu no período, pela data de pagamento.
+	measure Pagamentos =
+			CALCULATE (
+			    SUM ( fPagar[Valor] ),
+			    USERELATIONSHIP ( fPagar[Data de Pagamento], dCalendario[Data] )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 2 Caixa
+
+	/// Saldo da conta no fim do período: saldo inicial mais tudo o que entrou, menos tudo o que saiu.
+	measure 'Saldo de Caixa' =
+			VAR DataBase = [Data Base]
+			VAR DataInicial = DATE ( 2023, 12, 31 )
+			VAR SaldoInicial =
+			    CALCULATE ( SUM ( fSaldos[Saldo] ), REMOVEFILTERS ( dCalendario ), fSaldos[Data] = DataInicial )
+			VAR Entradas =
+			    CALCULATE (
+			        SUM ( fReceber[Valor] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        REMOVEFILTERS ( dClientes ),
+			        fReceber[Data de Pagamento] > DataInicial,
+			        fReceber[Data de Pagamento] <= DataBase
+			    )
+			VAR Saidas =
+			    CALCULATE (
+			        SUM ( fPagar[Valor] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        REMOVEFILTERS ( dFornecedores ),
+			        fPagar[Data de Pagamento] > DataInicial,
+			        fPagar[Data de Pagamento] <= DataBase
+			    )
+			RETURN
+			    IF ( DataBase >= DataInicial, SaldoInicial + Entradas - Saidas )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 2 Caixa
+
+	/// Saldo do extrato no fim do mês. Serve para conferir a medida Saldo de Caixa.
+	measure 'Saldo do Banco' =
+			VAR DataBase = [Data Base]
+			RETURN
+			    CALCULATE ( SUM ( fSaldos[Saldo] ), REMOVEFILTERS ( dCalendario ), fSaldos[Data] = DataBase )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 2 Caixa
+
+	/// Quantidade de dias do período em que a conta fechou negativa.
+	measure 'Dias com Caixa Negativo' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( dCalendario[Data] ),
+			        dCalendario[Data] <= DATE ( 2025, 12, 31 ) && [Saldo de Caixa] < 0
+			    )
+			) + 0
+		formatString: #,0
+		displayFolder: 2 Caixa
+
+	/// Explica a mudança do caixa: resultado, aumento do que os clientes devem e mudança do que se deve a fornecedores.
+	measure 'Ponte do Caixa' =
+			VAR InicioDoPeriodo = MIN ( dCalendario[Data] )
+			VAR DiaAnterior =
+			    FILTER ( ALL ( dCalendario ), dCalendario[Data] = InicioDoPeriodo - 1 )
+			VAR CaixaInicial = CALCULATE ( [Saldo de Caixa], DiaAnterior )
+			VAR EfeitoClientes =
+			    CALCULATE ( [A Receber em Aberto], DiaAnterior ) - [A Receber em Aberto]
+			VAR EfeitoFornecedores =
+			    [A Pagar em Aberto] - CALCULATE ( [A Pagar em Aberto], DiaAnterior )
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( dPonte[Ordem] ),
+			        1, CaixaInicial,
+			        2, [Resultado],
+			        3, EfeitoClientes,
+			        4, EfeitoFornecedores
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 2 Caixa
+
+	/// Títulos emitidos e ainda não pagos na data-base.
+	measure 'A Receber em Aberto' =
+			VAR DataBase = [Data Base]
+			RETURN
+			    CALCULATE (
+			        SUM ( fReceber[Valor] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        fReceber[Data de Emissão] <= DataBase,
+			        fReceber[Data de Pagamento] > DataBase || ISBLANK ( fReceber[Data de Pagamento] )
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Carteira e inadimplência
+
+	/// Contas lançadas e ainda não pagas na data-base.
+	measure 'A Pagar em Aberto' =
+			VAR DataBase = [Data Base]
+			RETURN
+			    CALCULATE (
+			        SUM ( fPagar[Valor] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        fPagar[Data de Emissão] <= DataBase,
+			        fPagar[Data de Pagamento] > DataBase || ISBLANK ( fPagar[Data de Pagamento] )
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Carteira e inadimplência
+
+	/// Parte da carteira que já passou do vencimento.
+	measure Vencido =
+			VAR DataBase = [Data Base]
+			RETURN
+			    CALCULATE ( [A Receber em Aberto], fReceber[Data de Vencimento] < DataBase )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Carteira e inadimplência
+
+	/// Critério de inadimplência deste projeto.
+	measure 'Vencido há mais de 30 dias' =
+			VAR DataBase = [Data Base]
+			RETURN
+			    CALCULATE ( [A Receber em Aberto], fReceber[Data de Vencimento] < DataBase - 30 )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Carteira e inadimplência
+
+	/// Vencido há mais de 30 dias dividido pela carteira em aberto.
+	measure 'Inadimplência %' =
+			DIVIDE ( [Vencido há mais de 30 dias], [A Receber em Aberto] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Carteira e inadimplência
+
+	/// Percentual acumulado da inadimplência, do cliente que mais deve para o que menos deve.
+	measure 'Inadimplência Acumulada %' =
+			VAR ValorAtual = [Vencido há mais de 30 dias]
+			VAR Clientes =
+			    ADDCOLUMNS (
+			        ALLSELECTED ( dClientes ),
+			        "@Vencido", [Vencido há mais de 30 dias]
+			    )
+			VAR Total = SUMX ( Clientes, [@Vencido] )
+			VAR Acumulado = SUMX ( FILTER ( Clientes, [@Vencido] >= ValorAtual ), [@Vencido] )
+			RETURN
+			    IF ( ValorAtual > 0, DIVIDE ( Acumulado, Total ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Carteira e inadimplência
+
+	/// Aging: carteira em aberto separada pelos dias de atraso.
+	measure 'Carteira por Faixa' =
+			VAR DataBase = [Data Base]
+			VAR DiasMin = MIN ( dFaixa[Mínimo] )
+			VAR DiasMax = MAX ( dFaixa[Máximo] )
+			RETURN
+			    CALCULATE (
+			        [A Receber em Aberto],
+			        fReceber[Data de Vencimento] <= DataBase - DiasMin,
+			        fReceber[Data de Vencimento] >= DataBase - DiasMax
+			    )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 3 Carteira e inadimplência
+
+	/// Atraso ponderado pelo valor dos títulos que venceram no período. Título em aberto conta o atraso até 31/12/2025.
+	measure 'Atraso Médio (dias)' =
+			CALCULATE (
+			    DIVIDE (
+			        SUMX ( fReceber, fReceber[Valor] * fReceber[Dias de Atraso] ),
+			        SUM ( fReceber[Valor] )
+			    ),
+			    USERELATIONSHIP ( fReceber[Data de Vencimento], dCalendario[Data] ),
+			    fReceber[Data de Vencimento] < DATE ( 2025, 12, 31 )
+			)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 3 Carteira e inadimplência
+
+	/// PMR: dias entre vender e receber. Carteira em aberto dividida pelas vendas dos últimos 90 dias, vezes 90.
+	measure 'Prazo Médio de Recebimento' =
+			VAR DataBase = [Data Base]
+			VAR Movimento90Dias =
+			    CALCULATE (
+			        SUM ( fReceber[Valor] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        fReceber[Data de Emissão] > DataBase - 90,
+			        fReceber[Data de Emissão] <= DataBase
+			    )
+			RETURN
+			    90 * DIVIDE ( [A Receber em Aberto], Movimento90Dias )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// PMP: dias entre comprar mercadoria e pagar o fornecedor.
+	measure 'Prazo Médio de Pagamento' =
+			VAR DataBase = [Data Base]
+			VAR Movimento90Dias =
+			    CALCULATE (
+			        SUM ( fPagar[Valor] ),
+			        REMOVEFILTERS ( dCalendario ),
+			        fPagar[Data de Emissão] > DataBase - 90,
+			        fPagar[Data de Emissão] <= DataBase,
+			        dFornecedores[Categoria] = "Mercadorias"
+			    )
+			RETURN
+			    90 * DIVIDE ( CALCULATE ( [A Pagar em Aberto], dFornecedores[Categoria] = "Mercadorias" ), Movimento90Dias )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Dias em que a empresa banca a operação com o próprio caixa. Não inclui o tempo de estoque.
+	measure 'Dias Financiados' =
+			[Prazo Médio de Recebimento] - [Prazo Médio de Pagamento]
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Dias entre emissão e vencimento, ponderados pelo valor. Não inclui atraso.
+	measure 'Prazo Contratado de Venda' =
+			DIVIDE ( SUMX ( fReceber, fReceber[Valor] * fReceber[Prazo] ), SUM ( fReceber[Valor] ) )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Dias entre a compra e o vencimento, ponderados pelo valor.
+	measure 'Prazo Contratado de Compra' =
+			DIVIDE ( SUMX ( fPagar, fPagar[Valor] * fPagar[Prazo] ), SUM ( fPagar[Valor] ) )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 4 Prazos
+
+	/// Quanto entraria se todos pagassem em dia e os vencidos fossem pagos na primeira semana.
+	measure 'Previsto pelo Vencimento' =
+			SUM ( fProjecao[Previsto Vencimento] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5 Previsão
+
+	/// Quanto deve entrar, pelo histórico de atraso de cada grupo de clientes.
+	measure 'Previsto pelo Comportamento' =
+			SUM ( fProjecao[Previsto Comportamento] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5 Previsão
+
+	/// Contas já lançadas que vencem na semana.
+	measure 'Contas a Pagar Lançadas' =
+			SUM ( fProjecao[Contas a Pagar] )
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5 Previsão
+
+	/// Saldo de 31/12/2025 mais o previsto a receber, menos as contas lançadas. Não inclui vendas nem compras novas.
+	measure 'Saldo Projetado' =
+			VAR SemanaAtual = MAX ( fProjecao[Semana] )
+			VAR SaldoInicial =
+			    CALCULATE ( SUM ( fSaldos[Saldo] ), REMOVEFILTERS ( dCalendario ), fSaldos[Data] = DATE ( 2025, 12, 31 ) )
+			VAR FluxoAcumulado =
+			    CALCULATE (
+			        [Previsto pelo Comportamento] - [Contas a Pagar Lançadas],
+			        REMOVEFILTERS ( fProjecao ),
+			        fProjecao[Semana] <= SemanaAtual
+			    )
+			RETURN
+			    SaldoInicial + FluxoAcumulado
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		displayFolder: 5 Previsão
+
+	column Auxiliar
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Auxiliar
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Auxiliar = text], {})
+				in
+				    Fonte

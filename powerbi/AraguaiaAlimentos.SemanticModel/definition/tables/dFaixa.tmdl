@@ -1,0 +1,35 @@
+/// Faixas de atraso do aging. Não tem relacionamento: a medida Carteira por Faixa lê os limites.
+table dFaixa
+
+	column Faixa
+		dataType: string
+		sortByColumn: Ordem
+		summarizeBy: none
+		sourceColumn: Faixa
+
+	column Ordem
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	column 'Mínimo'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Mínimo
+
+	column 'Máximo'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Máximo
+
+	partition dFaixa = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Faixa = text, Ordem = Int64.Type, Mínimo = Int64.Type, Máximo = Int64.Type], {
+				        {"A vencer", 1, -9999, 0}, {"1 a 30 dias", 2, 1, 30}, {"31 a 60 dias", 3, 31, 60}, {"61 a 90 dias", 4, 61, 90}, {"Mais de 90 dias", 5, 91, 9999}})
+				in
+				    Fonte

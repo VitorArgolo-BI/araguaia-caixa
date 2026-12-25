@@ -1,0 +1,56 @@
+/// Um dia por linha, de 01/01/2023 a 31/12/2026, para cobrir também os vencimentos futuros.
+table dCalendario
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column 'Mês Número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Mês Número
+
+	column 'Mês'
+		dataType: string
+		sortByColumn: 'Mês Número'
+		summarizeBy: none
+		sourceColumn: Mês
+
+	column 'Ano Mês Número'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Ano Mês Número
+
+	column 'Mês/Ano'
+		dataType: string
+		sortByColumn: 'Ano Mês Número'
+		summarizeBy: none
+		sourceColumn: Mês/Ano
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Dias = List.Dates(#date(2023, 1, 1), 1461, #duration(1, 0, 0, 0)),
+				    Tabela = Table.FromList(Dias, Splitter.SplitByNothing(), type table [Data = date]),
+				    Ano = Table.AddColumn(Tabela, "Ano", each Date.Year([Data]), Int64.Type),
+				    MesNumero = Table.AddColumn(Ano, "Mês Número", each Date.Month([Data]), Int64.Type),
+				    Mes = Table.AddColumn(MesNumero, "Mês", each {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"}{[Mês Número] - 1}, type text),
+				    AnoMes = Table.AddColumn(Mes, "Ano Mês Número", each [Ano] * 100 + [Mês Número], Int64.Type),
+				    MesAno = Table.AddColumn(AnoMes, "Mês/Ano", each [Mês] & "/" & Text.End(Text.From([Ano]), 2), type text)
+				in
+				    MesAno

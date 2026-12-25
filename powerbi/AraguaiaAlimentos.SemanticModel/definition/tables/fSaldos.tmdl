@@ -1,0 +1,24 @@
+/// Saldo do extrato bancário no fim de cada mês.
+table fSaldos
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Saldo
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: Saldo
+
+	partition fSaldos = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv(arqSaldos),
+				    Convertida = Table.TransformColumns(Fonte, {{"data_saldo", fnData, type date}, {"saldo", fnValor, type number}}),
+				    NomesAmigaveis = Table.RenameColumns(Convertida, {{"data_saldo", "Data"}, {"saldo", "Saldo"}})
+				in
+				    NomesAmigaveis

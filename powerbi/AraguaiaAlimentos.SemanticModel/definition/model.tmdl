@@ -1,0 +1,17 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table _Medidas
+ref table fReceber
+ref table fPagar
+ref table fSaldos
+ref table fProjecao
+ref table dCalendario
+ref table dClientes
+ref table dFornecedores
+ref table dFaixa
+ref table dPonte

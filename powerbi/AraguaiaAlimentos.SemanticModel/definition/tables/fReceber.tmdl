@@ -1,0 +1,96 @@
+/// Tabela fato: um título (parcela de nota) por linha. Sem duplicatas e sem notas canceladas.
+table fReceber
+
+	column 'ID Título'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ID Título
+
+	column 'Nota Fiscal'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Nota Fiscal
+
+	column Parcela
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Parcela
+
+	column 'Código Cliente'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Cliente
+
+	column 'Data de Emissão'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Emissão
+
+	column 'Data de Vencimento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Vencimento
+
+	column 'Data de Pagamento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Pagamento
+
+	column Valor
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Valor
+
+	column 'Forma de Pagamento'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Forma de Pagamento
+
+	column Prazo
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Prazo
+
+	column 'Dias de Atraso'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Dias de Atraso
+
+	partition fReceber = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv(arqReceber),
+				    // 1. A exportação repetiu algumas linhas inteiras
+				    SemDuplicatas = Table.Distinct(Fonte),
+				    // 2. Nota cancelada não gera direito de receber
+				    SemCanceladas = Table.SelectRows(SemDuplicatas, each [situacao] <> "Cancelado"),
+				    // 3. Código de cliente com espaço no fim ou em minúsculas
+				    CodigoPadronizado = Table.TransformColumns(SemCanceladas, {{"cod_cliente", each Text.Upper(Text.Trim(_)), type text}}),
+				    // 4. Datas em dois formatos e valores com "R$ " e ponto de milhar
+				    Convertida = Table.TransformColumns(CodigoPadronizado, {
+				        {"data_emissao", fnData, type date}, {"data_vencimento", fnData, type date}, {"data_pagamento", fnData, type nullable date},
+				        {"valor", fnValor, type number}}),
+				    // 5. Pagamento anterior à emissão é impossível: em 9 casos o ano veio 2015 em vez de 2025
+				    PagamentoCorrigido = Table.AddColumn(Convertida, "Data de Pagamento", each
+				        if [data_pagamento] <> null and [data_pagamento] < [data_emissao]
+				        then Date.AddYears([data_pagamento], 10) else [data_pagamento], type nullable date),
+				    // 6. Prazo combinado e dias de atraso. Título em aberto conta o atraso até a data da exportação
+				    Prazo = Table.AddColumn(PagamentoCorrigido, "Prazo", each Duration.Days([data_vencimento] - [data_emissao]), Int64.Type),
+				    Atraso = Table.AddColumn(Prazo, "Dias de Atraso", each List.Max({0, Duration.Days(
+				        (if [Data de Pagamento] = null then #date(2025, 12, 31) else [Data de Pagamento]) - [data_vencimento])}), Int64.Type),
+				    ColunasUsadas = Table.RemoveColumns(Atraso, {"data_pagamento", "situacao"}),
+				    TiposDefinidos = Table.TransformColumnTypes(ColunasUsadas, {{"id_titulo", Int64.Type}, {"nota_fiscal", Int64.Type}, {"parcela", Int64.Type}}),
+				    NomesAmigaveis = Table.RenameColumns(TiposDefinidos, {
+				        {"id_titulo", "ID Título"}, {"nota_fiscal", "Nota Fiscal"}, {"parcela", "Parcela"}, {"cod_cliente", "Código Cliente"},
+				        {"data_emissao", "Data de Emissão"}, {"data_vencimento", "Data de Vencimento"}, {"valor", "Valor"}, {"forma_pagamento", "Forma de Pagamento"}})
+				in
+				    NomesAmigaveis

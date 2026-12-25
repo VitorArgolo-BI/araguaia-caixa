@@ -1,0 +1,61 @@
+/// Pasta dados do projeto: no GitHub ou no computador, terminada em barra. Ex.: C:\Projetos\inadimplencia-fluxo-de-caixa\dados\
+expression FonteDados = "https://raw.githubusercontent.com/VitorArgolo-BI/inadimplencia-fluxo-de-caixa/main/dados/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// Lê o conteúdo de um CSV no padrão brasileiro (separador ponto e vírgula, UTF-8) e promove o cabeçalho.
+expression fnLerCsv =
+		(conteudo as binary) as table =>
+		let
+		    Csv = Csv.Document(conteudo, [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Cabecalho = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		    SemMarcaUtf8 = Table.TransformColumnNames(Cabecalho, each Text.Replace(_, "#(FEFF)", ""))
+		in
+		    SemMarcaUtf8
+
+/// Converte texto em data, nos formatos aaaa-mm-dd e dd/mm/aaaa. Vazio vira nulo.
+expression fnData =
+		(texto as nullable text) as nullable date =>
+		    if texto = null or texto = "" then null
+		    else if Text.Contains(texto, "/") then Date.FromText(texto, [Format = "dd/MM/yyyy", Culture = "pt-BR"])
+		    else Date.FromText(texto, [Format = "yyyy-MM-dd", Culture = "pt-BR"])
+
+
+/// Converte "R$ 1.234,56" ou "1234,56" em número.
+expression fnValor =
+		(texto as text) as number =>
+		    Number.FromText(Text.Replace(Text.Replace(texto, "R$ ", ""), ".", ""), "pt-BR")
+
+/// Só abre o arquivo brutos/titulos_receber.csv. A leitura fica separada da limpeza para evitar o erro Formula.Firewall.
+expression arqReceber =
+		if Text.StartsWith(FonteDados, "http")
+		    then Web.Contents(FonteDados & "brutos/titulos_receber.csv")
+		    else File.Contents(FonteDados & "brutos\titulos_receber.csv")
+
+/// Só abre o arquivo brutos/titulos_pagar.csv. A leitura fica separada da limpeza para evitar o erro Formula.Firewall.
+expression arqPagar =
+		if Text.StartsWith(FonteDados, "http")
+		    then Web.Contents(FonteDados & "brutos/titulos_pagar.csv")
+		    else File.Contents(FonteDados & "brutos\titulos_pagar.csv")
+
+/// Só abre o arquivo brutos/saldos_bancarios.csv. A leitura fica separada da limpeza para evitar o erro Formula.Firewall.
+expression arqSaldos =
+		if Text.StartsWith(FonteDados, "http")
+		    then Web.Contents(FonteDados & "brutos/saldos_bancarios.csv")
+		    else File.Contents(FonteDados & "brutos\saldos_bancarios.csv")
+
+/// Só abre o arquivo tratados/projecao_13_semanas.csv. A leitura fica separada da limpeza para evitar o erro Formula.Firewall.
+expression arqProjecao =
+		if Text.StartsWith(FonteDados, "http")
+		    then Web.Contents(FonteDados & "tratados/projecao_13_semanas.csv")
+		    else File.Contents(FonteDados & "tratados\projecao_13_semanas.csv")
+
+/// Só abre o arquivo brutos/clientes.csv. A leitura fica separada da limpeza para evitar o erro Formula.Firewall.
+expression arqClientes =
+		if Text.StartsWith(FonteDados, "http")
+		    then Web.Contents(FonteDados & "brutos/clientes.csv")
+		    else File.Contents(FonteDados & "brutos\clientes.csv")
+
+/// Só abre o arquivo brutos/fornecedores.csv. A leitura fica separada da limpeza para evitar o erro Formula.Firewall.
+expression arqFornecedores =
+		if Text.StartsWith(FonteDados, "http")
+		    then Web.Contents(FonteDados & "brutos/fornecedores.csv")
+		    else File.Contents(FonteDados & "brutos\fornecedores.csv")

@@ -1,0 +1,67 @@
+/// Cadastro dos 160 clientes.
+table dClientes
+
+	column 'Código Cliente'
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Código Cliente
+
+	column Cliente
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	column CNPJ
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CNPJ
+
+	column Segmento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Segmento
+
+	column Cidade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cidade
+
+	column UF
+		dataType: string
+		summarizeBy: none
+		sourceColumn: UF
+
+	column 'Data de Cadastro'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Cadastro
+
+	column 'Limite de Crédito'
+		dataType: double
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		summarizeBy: none
+		sourceColumn: Limite de Crédito
+
+	partition dClientes = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv(arqClientes),
+				    // 1. Segmentos e cidade escritos de jeitos diferentes
+				    TextoPadronizado = Table.TransformColumns(Fonte, {
+				        {"segmento", each if _ = "SUPERMERCADO" then "Supermercado" else if _ = "Restaurantes" then "Restaurante" else _, type text},
+				        {"cidade", each if _ = "Goiania" then "Goiânia" else _, type text}}),
+				    // 2. CNPJ sem pontuação volta ao formato 00.000.000/0000-00
+				    CnpjFormatado = Table.TransformColumns(TextoPadronizado, {{"cnpj", each
+				        let d = Text.PadStart(Text.Select(_, {"0".."9"}), 14, "0")
+				        in Text.Middle(d, 0, 2) & "." & Text.Middle(d, 2, 3) & "." & Text.Middle(d, 5, 3) & "/" & Text.Middle(d, 8, 4) & "-" & Text.Middle(d, 12, 2), type text}}),
+				    // 3. Limite em branco em 5 cadastros vira nulo: limite não cadastrado, e não limite zero
+				    Convertida = Table.TransformColumns(CnpjFormatado, {
+				        {"limite_credito", each if _ = "" then null else fnValor(_), type nullable number}, {"data_cadastro", fnData, type date}}),
+				    NomesAmigaveis = Table.RenameColumns(Convertida, {
+				        {"cod_cliente", "Código Cliente"}, {"nome_cliente", "Cliente"}, {"cnpj", "CNPJ"}, {"segmento", "Segmento"},
+				        {"cidade", "Cidade"}, {"uf", "UF"}, {"data_cadastro", "Data de Cadastro"}, {"limite_credito", "Limite de Crédito"}})
+				in
+				    NomesAmigaveis

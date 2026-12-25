@@ -1,0 +1,23 @@
+/// Etapas do gráfico de cascata do caixa. Não tem relacionamento: a medida Ponte do Caixa lê a ordem.
+table dPonte
+
+	column Etapa
+		dataType: string
+		sortByColumn: Ordem
+		summarizeBy: none
+		sourceColumn: Etapa
+
+	column Ordem
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ordem
+
+	partition dPonte = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Etapa = text, Ordem = Int64.Type], {
+				        {"Caixa inicial", 1}, {"Resultado", 2}, {"Clientes", 3}, {"Fornecedores", 4}})
+				in
+				    Fonte

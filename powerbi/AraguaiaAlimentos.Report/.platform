@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AraguaiaAlimentos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "459d323b-7bba-d095-6f34-42c739f34a03"
+  }
+}

@@ -1,0 +1,161 @@
+﻿cod_cliente;nome_cliente;cnpj;segmento;cidade;uf;data_cadastro;limite_credito
+C001;Rede Bom Jesus;90.038.630/0001-48;SUPERMERCADO;Trindade;GO;2021-01-08;57000
+C002;Supermercado Família Rezende;90075843000140;Supermercado;Aparecida de Goiânia;GO;2015-08-15;33000
+C003;Rede Família Rezende;90.113.056/0001-45;Supermercado;Goiania;GO;2018-04-13;65000
+C004;Rede Ipê Amarelo;90150269000147;Supermercado;Goiânia;GO;2018-07-06;94000
+C005;Rede Lua Nova;90.187.482/0001-23;Supermercado;Goiânia;GO;2015-06-14;115000
+C006;Rede Dona Lourdes;90224695000188;Supermercado;Goiânia;GO;2014-07-06;67000
+C007;Rede Flor de Goiás;90.261.908/0001-41;SUPERMERCADO;Goiânia;GO;2020-01-20;45000
+C008;Rede Central do Bairro;90299121000179;Supermercado;Goiânia;GO;2016-08-03;55000
+C009;Rede Três Irmãos;90.336.334/0001-23;Supermercado;Inhumas;GO;2023-01-18;108000
+C010;Rede Mangabeira;90.373.547/0001-25;Supermercado;Nerópolis;GO;2022-05-13;198000
+C011;Supermercado Bela Vista;90.410.760/0001-60;Supermercado;Goiânia;GO;2014-04-04;85000
+C012;Rede Pequi Bravo;90.447.973/0001-66;Supermercado;Anápolis;GO;2018-11-14;38000
+C013;Rede Sol do Cerrado;90.485.186/0001-09;SUPERMERCADO;Goiânia;GO;2020-05-07;51000
+C014;Rede Bom Preço do Bairro;90.522.399/0001-63;Supermercado;Anápolis;GO;2017-08-06;174000
+C015;Rede Vila Rosa;90.559.612/0001-01;Supermercado;Goiania;GO;2015-01-17;
+C016;Supermercado Bom Preço do Bairro;90.596.825/0001-03;Supermercado;Senador Canedo;GO;2020-05-06;31000
+C017;Supermercado Bom Jesus;90.634.038/0001-09;Supermercado;Goiânia;GO;2021-04-14;58000
+C018;Rede Nova Esperança;90.671.251/0001-90;Supermercado;Hidrolândia;GO;2023-05-31;40000
+C019;Supermercado Tia Neném;90.708.464/0001-40;SUPERMERCADO;Goiânia;GO;2014-09-13;50000
+C020;Supermercado Beira Rio;90.745.677/0001-41;Supermercado;Inhumas;GO;2015-11-03;56000
+C021;Supermercado Sabor da Roça;90.782.890/0001-23;Supermercado;Anápolis;GO;2018-07-07;55000
+C022;Supermercado Alvorada;90.820.103/0001-90;Supermercado;Goiânia;GO;2013-04-05;116000
+C023;Supermercado Boa Colheita;90.857.316/0001-97;Supermercado;Senador Canedo;GO;2016-11-28;86000
+C024;Supermercado Estrela do Sul;90.894.529/0001-99;Supermercado;Nerópolis;GO;2014-10-08;60000
+C025;Supermercado Mangabeira;90.931.742/0001-23;SUPERMERCADO;Aparecida de Goiânia;GO;2017-06-13;106000
+C026;Supermercado Pequi Bravo;90.968.955/0001-20;Supermercado;Inhumas;GO;2013-10-19;139000
+C027;Rede Serra Dourada;91.006.168/0001-60;Supermercado;Goiânia;GO;2015-12-29;29000
+C028;Rede Sabor da Roça;91.043.381/0001-41;Supermercado;Aparecida de Goiânia;GO;2016-08-29;61000
+C029;Rede Monte Verde;91.080.594/0001-43;Supermercado;Trindade;GO;2013-03-09;36000
+C030;Supermercado Buriti Alto;91.117.807/0001-64;Supermercado;Goiânia;GO;2020-07-14;67000
+C031;Empório Jatobá;91.155.020/0001-97;Mercearia;Goianira;GO;2015-10-15;8000
+C032;Mercearia Família Rezende;91192233000199;Mercearia;Anápolis;GO;2020-10-23;
+C033;Mercearia Mangabeira;91.229.446/0001-48;Mercearia;Aparecida de Goiânia;GO;2021-04-11;8000
+C034;Empório Dona Lourdes;91266659000140;Mercearia;Goiânia;GO;2013-03-29;14000
+C035;Mercearia Vereda;91.303.872/0001-84;Mercearia;Goiânia;GO;2020-04-08;28000
+C036;Mercearia Serra Dourada;91.341.085/0001-27;Mercearia;Goiania;GO;2013-11-11;11000
+C037;Mercearia Bom Preço do Bairro;91.378.298/0001-23;Mercearia;Aparecida de Goiânia;GO;2013-12-11;19000
+C038;Empório Ipê Amarelo;91.415.511/0001-20;Mercearia;Goiânia;GO;2016-02-21;31000
+C039;Empório Nova Esperança;91.452.724/0001-21;Mercearia;Goiânia;GO;2012-09-04;8000
+C040;Empório Bom Preço do Bairro;91489937000128;Mercearia;Aparecida de Goiânia;GO;2021-09-16;18000
+C041;Mercearia Beira Rio;91527150000103;Mercearia;Goiânia;GO;2021-06-12;9000
+C042;Empório Pequi Bravo;91.564.363/0001-05;Mercearia;Anápolis;GO;2017-07-25;7000
+C043;Mercearia Pequi Bravo;91.601.576/0001-60;Mercearia;Goiânia;GO;2017-11-13;8000
+C044;Mercearia Sabor da Roça;91.638.789/0001-66;Mercearia;Nerópolis;GO;2018-03-14;12000
+C045;Empório Boa Colheita;91.676.002/0001-50;Mercearia;Aparecida de Goiânia;GO;2020-06-06;20000
+C046;Mercearia Alvorada;91.713.215/0001-05;Mercearia;Aparecida de Goiânia;GO;2015-05-07;12000
+C047;Mercearia Primavera;91.750.428/0001-07;Mercearia;Trindade;GO;2018-07-06;16000
+C048;Mercearia São Benedito;91.787.641/0001-93;Mercearia;Nerópolis;GO;2018-04-28;22000
+C049;Empório Monte Verde;91.824.854/0001-48;Mercearia;Anápolis;GO;2019-12-12;18000
+C050;Mercearia Monte Verde;91.862.067/0001-90;Mercearia;Anápolis;GO;2018-12-16;26000
+C051;Mercearia Central do Bairro;91.899.280/0001-77;Mercearia;Anápolis;GO;2014-09-21;21000
+C052;Empório Buriti Alto;91.936.493/0001-21;Mercearia;Goiânia;GO;2015-11-13;17000
+C053;Mercearia Santa Luzia;91.973.706/0001-95;Mercearia;Goiânia;GO;2023-04-16;40000
+C054;Empório Tia Neném;92.010.919/0001-84;Mercearia;Goiânia;GO;2018-12-01;16000
+C055;Empório Vereda;92.048.132/0001-01;Mercearia;Hidrolândia;GO;2022-02-02;17000
+C056;Empório Central do Bairro;92.085.345/0001-03;Mercearia;Aparecida de Goiânia;GO;2020-09-02;17000
+C057;Empório Serra Dourada;92.122.558/0001-68;Mercearia;Trindade;GO;2012-09-11;8000
+C058;Empório Bom Jesus;92.159.771/0001-44;Mercearia;Goiania;GO;2016-01-26;12000
+C059;Empório Campo Limpo;92.196.984/0001-46;Mercearia;Goiânia;GO;2013-02-16;19000
+C060;Mercearia Aroeira;92.234.197/0001-41;Mercearia;Nerópolis;GO;2017-03-30;19000
+C061;Empório Beira Rio;92.271.410/0001-95;Mercearia;Goiânia;GO;2021-11-01;31000
+C062;Mercearia Ipê Amarelo;92.308.623/0001-44;Mercearia;Nerópolis;GO;2013-07-01;15000
+C063;Empório Flor de Goiás;92.345.836/0001-46;Mercearia;Anápolis;GO;2016-03-01;6000
+C064;Empório Sol do Cerrado;92.383.049/0001-99;Mercearia;Goiânia;GO;2014-12-25;46000
+C065;Mercearia Campo Limpo;92.420.262/0001-23;Mercearia;Trindade;GO;2016-11-04;27000
+C066;Mercearia Sol do Cerrado;92457475000120;Mercearia;Goiânia;GO;2012-06-19;8000
+C067;Empório Sabor da Roça;92.494.688/0001-21;Mercearia;Nerópolis;GO;2018-01-03;24000
+C068;Empório Mangabeira;92.531.901/0001-28;Mercearia;Goiânia;GO;2012-08-24;15000
+C069;Empório Primavera;92.569.114/0001-75;Mercearia;Goianira;GO;2019-10-14;6000
+C070;Mercearia Bom Jesus;92.606.327/0001-20;Mercearia;Goianira;GO;2012-12-19;9000
+C071;Empório Vila Rosa;92.643.540/0001-01;Mercearia;Goiânia;GO;2012-04-23;12000
+C072;Empório Lua Nova;92.680.753/0001-03;Mercearia;Nerópolis;GO;2022-04-27;37000
+C073;Empório Santa Luzia;92.717.966/0001-62;Mercearia;Goiânia;GO;2018-06-21;7000
+C074;Mercearia Recanto;92.755.179/0001-05;Mercearia;Goiania;GO;2020-06-02;13000
+C075;Empório São Benedito;92792392000197;Mercearia;Inhumas;GO;2017-01-03;11000
+C076;Mercearia Tia Neném;92.829.605/0001-08;Mercearia;Goiânia;GO;2018-09-24;11000
+C077;Empório Bela Vista;92.866.818/0001-00;Mercearia;Aparecida de Goiânia;GO;2018-08-29;10000
+C078;Empório Alvorada;92.904.031/0001-95;Mercearia;Goiânia;GO;2021-03-06;16000
+C079;Empório Estrela do Sul;92.941.244/0001-97;Mercearia;Aparecida de Goiânia;GO;2014-03-08;25000
+C080;Mercearia Lua Nova;92.978.457/0001-93;Mercearia;Aparecida de Goiânia;GO;2014-01-09;22000
+C081;Mercearia Jatobá;93.015.670/0001-62;Mercearia;Trindade;GO;2019-02-25;8000
+C082;Mercearia Três Irmãos;93.052.883/0001-64;Mercearia;Anápolis;GO;2016-01-17;6000
+C083;Mercearia Buriti Alto;93.090.096/0001-07;Mercearia;Goiânia;GO;2022-05-02;18000
+C084;Empório Família Rezende;93.127.309/0001-28;Mercearia;Aparecida de Goiânia;GO;2018-09-09;8000
+C085;Mercearia Estrela do Sul;93.164.522/0001-00;Mercearia;Aparecida de Goiânia;GO;2021-10-09;11000
+C086;Restaurante Bom Jesus;93.201.735/0001-64;Restaurantes;Aparecida de Goiânia;GO;2021-10-31;20000
+C087;Restaurante Sol do Cerrado;93.238.948/0001-60;Restaurante;Goiânia;GO;2018-12-28;16000
+C088;Churrascaria Três Irmãos;93276161000193;Restaurante;Nerópolis;GO;2018-03-19;7000
+C089;Churrascaria Ipê Amarelo;93.313.374/0001-48;Restaurante;Anápolis;GO;2012-10-31;15000
+C090;Restaurante Flor de Goiás;93350587000140;Restaurante;Aparecida de Goiânia;GO;2013-06-11;10000
+C091;Churrascaria São Benedito;93.387.800/0001-98;Restaurante;Aparecida de Goiânia;GO;2020-02-23;9000
+C092;Restaurante Buriti Alto;93425013000193;Restaurante;Goiânia;GO;2012-07-05;26000
+C093;Restaurante Beira Rio;93.462.226/0001-95;Restaurante;Goiânia;GO;2020-03-23;17000
+C094;Restaurante Jatobá;93.499.439/0001-91;Restaurante;Anápolis;GO;2012-05-27;11000
+C095;Restaurante Bom Preço do Bairro;93.536.652/0001-26;Restaurantes;Goiânia;GO;2019-02-19;14000
+C096;Churrascaria Boa Colheita;93.573.865/0001-28;Restaurante;Nerópolis;GO;2020-09-10;12000
+C097;Restaurante Campo Limpo;93.611.078/0001-23;Restaurante;Trindade;GO;2018-07-02;19000
+C098;Churrascaria Aroeira;93.648.291/0001-00;Restaurante;Aparecida de Goiânia;GO;2022-04-14;18000
+C099;Churrascaria Dona Lourdes;93.685.504/0001-73;Restaurante;Anápolis;GO;2019-09-21;22000
+C100;Churrascaria Sol do Cerrado;93.722.717/0001-28;Restaurante;Nerópolis;GO;2013-09-02;15000
+C101;Churrascaria Estrela do Sul;93.759.930/0001-04;Restaurante;Aparecida de Goiânia;GO;2019-07-05;21000
+C102;Churrascaria Jatobá;93.797.143/0001-57;Restaurante;Goiania;GO;2021-04-24;27000
+C103;Restaurante Lua Nova;93834356000101;Restaurante;Aparecida de Goiânia;GO;2017-01-11;23000
+C104;Churrascaria Lua Nova;93.871.569/0001-03;Restaurantes;Goiânia;GO;2012-06-24;15000
+C105;Churrascaria Sabor da Roça;93.908.782/0001-42;Restaurante;Goiânia;GO;2017-04-27;12000
+C106;Churrascaria Santa Luzia;93945995000144;Restaurante;Inhumas;GO;2021-08-08;24000
+C107;Restaurante Sabor da Roça;93.983.208/0001-59;Restaurante;Goiânia;GO;2017-06-26;20000
+C108;Churrascaria Alvorada;94.020.421/0001-28;Restaurante;Aparecida de Goiânia;GO;2020-01-28;20000
+C109;Restaurante Alvorada;94.057.634/0001-24;Restaurante;Goiânia;GO;2022-12-21;6000
+C110;Churrascaria Buriti Alto;94.094.847/0001-26;Restaurante;Goiânia;GO;2017-06-11;5000
+C111;Churrascaria Recanto;94.132.060/0001-01;Restaurante;Goiânia;GO;2018-05-04;20000
+C112;Churrascaria Tia Neném;94169273000108;Restaurante;Goiânia;GO;2017-06-27;25000
+C113;Restaurante Recanto;94.206.486/0001-62;Restaurantes;Anápolis;GO;2018-10-02;37000
+C114;Restaurante Mangabeira;94.243.699/0001-64;Restaurante;Goiania;GO;2014-07-10;24000
+C115;Restaurante Primavera;94.280.912/0001-08;Restaurante;Goiânia;GO;2023-01-18;23000
+C116;Restaurante Três Irmãos;94.318.125/0001-08;Restaurante;Aparecida de Goiânia;GO;2022-09-13;16000
+C117;Restaurante Santa Luzia;94.355.338/0001-00;Restaurante;Goiânia;GO;2020-08-11;7000
+C118;Churrascaria Central do Bairro;94.392.551/0001-91;Restaurante;Nerópolis;GO;2015-02-16;30000
+C119;Churrascaria Família Rezende;94.429.764/0001-40;Restaurante;Goiânia;GO;2012-01-21;
+C120;Restaurante Bela Vista;94.466.977/0001-42;Restaurante;Goiânia;GO;2015-01-16;27000
+C121;Churrascaria Nova Esperança;94.504.190/0001-28;Restaurante;Anápolis;GO;2018-01-11;20000
+C122;Churrascaria Serra Dourada;94541403000191;Restaurantes;Anápolis;GO;2020-11-13;20000
+C123;Churrascaria Bom Preço do Bairro;94.578.616/0001-98;Restaurante;Aparecida de Goiânia;GO;2019-12-02;32000
+C124;Churrascaria Campo Limpo;94.615.829/0001-42;Restaurante;Goiânia;GO;2018-08-19;
+C125;Restaurante Pequi Bravo;94.653.042/0001-75;Restaurante;Inhumas;GO;2012-01-21;18000
+C126;Padaria Campo Limpo;94.690.255/0001-77;Padaria;Aparecida de Goiânia;GO;2017-12-10;4000
+C127;Padaria Boa Colheita;94.727.468/0001-26;Padaria;Anápolis;GO;2016-07-16;23000
+C128;Padaria Bela Vista;94764681000108;Padaria;Goiânia;GO;2018-07-25;18000
+C129;Panificadora Santa Luzia;94.801.894/0001-62;Padaria;Nerópolis;GO;2021-02-22;14000
+C130;Panificadora Central do Bairro;94.839.107/0001-71;Padaria;Trindade;GO;2013-04-09;24000
+C131;Padaria Família Rezende;94.876.320/0001-53;Padaria;Aparecida de Goiânia;GO;2016-09-20;23000
+C132;Padaria Bom Jesus;94.913.533/0001-08;Padaria;Aparecida de Goiânia;GO;2013-04-03;9000
+C133;Panificadora Bom Jesus;94.950.746/0001-00;Padaria;Anápolis;GO;2019-01-26;24000
+C134;Padaria Mangabeira;94.987.959/0001-06;Padaria;Aparecida de Goiânia;GO;2023-04-04;15000
+C135;Panificadora Vereda;95.025.172/0001-26;Padaria;Goiânia;GO;2020-09-04;10000
+C136;Panificadora Mangabeira;95.062.385/0001-28;Padaria;Goiania;GO;2020-01-30;23000
+C137;Padaria Três Irmãos;95.099.598/0001-24;Padaria;Senador Canedo;GO;2014-09-21;47000
+C138;Panificadora Recanto;95.136.811/0001-20;Padaria;Goiânia;GO;2019-01-25;8000
+C139;Padaria Sabor da Roça;95.174.024/0001-73;Padaria;Aparecida de Goiânia;GO;2013-01-04;8000
+C140;Panificadora Primavera;95.211.237/0001-28;Padaria;Goiânia;GO;2018-06-12;7000
+C141;Padaria Monte Verde;95.248.450/0001-04;Padaria;Nerópolis;GO;2014-10-04;65000
+C142;Padaria Vila Rosa;95.285.663/0001-06;Padaria;Nerópolis;GO;2014-09-13;16000
+C143;Padaria Vereda;95.322.876/0001-60;Padaria;Goiânia;GO;2013-08-01;18000
+C144;Padaria Aroeira;95.360.089/0001-03;Padaria;Goiânia;GO;2013-10-20;11000
+C145;Panificadora Estrela do Sul;95397302000151;Padaria;Aparecida de Goiânia;GO;2022-08-19;11000
+C146;Panificadora Tia Neném;95.434.515/0001-06;Padaria;Inhumas;GO;2018-09-19;6000
+C147;Panificadora Jatobá;95.471.728/0001-08;Padaria;Aparecida de Goiânia;GO;2018-10-16;23000
+C148;Panificadora Pequi Bravo;95.508.941/0001-47;Padaria;Senador Canedo;GO;2012-02-12;19000
+C149;Padaria Beira Rio;95.546.154/0001-90;Padaria;Goiânia;GO;2017-11-27;6000
+C150;Padaria Sol do Cerrado;95.583.367/0001-91;Padaria;Aparecida de Goiânia;GO;2012-04-26;10000
+C151;Cozinha Industrial Beira Rio;95.620.580/0001-26;Cozinha Industrial;Goiânia;GO;2013-02-23;38000
+C152;Refeições Coletivas Dona Lourdes;95.657.793/0001-22;Cozinha Industrial;Goiânia;GO;2015-12-12;93000
+C153;Refeições Coletivas Família Rezende;95.695.006/0001-37;Cozinha Industrial;Goiania;GO;2013-07-27;51000
+C154;Refeições Coletivas Sabor da Roça;95.732.219/0001-91;Cozinha Industrial;Nerópolis;GO;2018-09-26;48000
+C155;Refeições Coletivas Mangabeira;95.769.432/0001-78;Cozinha Industrial;Anápolis;GO;2023-04-25;39000
+C156;Refeições Coletivas Pequi Bravo;95.806.645/0001-22;Cozinha Industrial;Aparecida de Goiânia;GO;2022-09-09;84000
+C157;Cozinha Industrial Monte Verde;95843858000124;Cozinha Industrial;Goiânia;GO;2019-05-24;
+C158;Cozinha Industrial Tia Neném;95.881.071/0001-57;Cozinha Industrial;Goianira;GO;2017-03-15;51000
+C159;Cozinha Industrial Alvorada;95.918.284/0001-06;Cozinha Industrial;Aparecida de Goiânia;GO;2020-04-24;98000
+C160;Refeições Coletivas Aroeira;95.955.497/0001-08;Cozinha Industrial;Goiânia;GO;2015-07-08;43000

@@ -1,0 +1,34 @@
+relationship 'Receber por Emissão'
+	fromColumn: fReceber.'Data de Emissão'
+	toColumn: dCalendario.Data
+
+relationship 'Receber por Vencimento'
+	isActive: false
+	fromColumn: fReceber.'Data de Vencimento'
+	toColumn: dCalendario.Data
+
+relationship 'Receber por Pagamento'
+	isActive: false
+	fromColumn: fReceber.'Data de Pagamento'
+	toColumn: dCalendario.Data
+
+relationship 'Receber por Cliente'
+	fromColumn: fReceber.'Código Cliente'
+	toColumn: dClientes.'Código Cliente'
+
+relationship 'Pagar por Emissão'
+	fromColumn: fPagar.'Data de Emissão'
+	toColumn: dCalendario.Data
+
+relationship 'Pagar por Pagamento'
+	isActive: false
+	fromColumn: fPagar.'Data de Pagamento'
+	toColumn: dCalendario.Data
+
+relationship 'Pagar por Fornecedor'
+	fromColumn: fPagar.'Código Fornecedor'
+	toColumn: dFornecedores.'Código Fornecedor'
+
+relationship 'Saldos por Data'
+	fromColumn: fSaldos.Data
+	toColumn: dCalendario.Data

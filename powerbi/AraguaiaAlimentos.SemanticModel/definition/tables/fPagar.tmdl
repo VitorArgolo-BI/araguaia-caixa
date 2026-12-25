@@ -1,0 +1,60 @@
+/// Tabela fato: uma conta a pagar por linha, de mercadorias e despesas.
+table fPagar
+
+	column Documento
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Documento
+
+	column 'Código Fornecedor'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Código Fornecedor
+
+	column 'Data de Emissão'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Emissão
+
+	column 'Data de Vencimento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Vencimento
+
+	column 'Data de Pagamento'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data de Pagamento
+
+	column Valor
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Valor
+
+	column Prazo
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Prazo
+
+	partition fPagar = m
+		mode: import
+		source =
+				let
+				    Fonte = fnLerCsv(arqPagar),
+				    SemDuplicatas = Table.Distinct(Fonte),
+				    Convertida = Table.TransformColumns(SemDuplicatas, {
+				        {"data_emissao", fnData, type date}, {"data_vencimento", fnData, type date}, {"data_pagamento", fnData, type nullable date},
+				        {"valor", fnValor, type number}}),
+				    Prazo = Table.AddColumn(Convertida, "Prazo", each Duration.Days([data_vencimento] - [data_emissao]), Int64.Type),
+				    TiposDefinidos = Table.TransformColumnTypes(Prazo, {{"documento", Int64.Type}}),
+				    NomesAmigaveis = Table.RenameColumns(TiposDefinidos, {
+				        {"documento", "Documento"}, {"cod_fornecedor", "Código Fornecedor"}, {"data_emissao", "Data de Emissão"},
+				        {"data_vencimento", "Data de Vencimento"}, {"data_pagamento", "Data de Pagamento"}, {"valor", "Valor"}})
+				in
+				    NomesAmigaveis
