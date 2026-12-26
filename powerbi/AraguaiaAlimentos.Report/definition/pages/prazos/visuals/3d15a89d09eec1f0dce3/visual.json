@@ -5,7 +5,7 @@
     "x": 32.0,
     "y": 204.0,
     "z": 13000,
-    "height": 181.3,
+    "height": 189.3,
     "width": 1216.0,
     "tabOrder": 13000
   },
@@ -423,7 +423,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos dias a empresa recebe e em quantos paga'"
+                  "Value": "'Em quantos dias a empresa recebe e em quantos paga, no fim de cada mês'"
                 }
               }
             },
@@ -468,39 +468,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Prazo médio no fim de cada mês. Quando a linha vinho passa a azul, a empresa banca a diferença'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#56627A'"
-                    }
-                  }
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -513,7 +481,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Em quantos dias a empresa recebe e em quantos paga'"
+                  "Value": "'Em quantos dias a empresa recebe e em quantos paga, no fim de cada mês'"
                 }
               }
             }
