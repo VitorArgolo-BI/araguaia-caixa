@@ -98,7 +98,7 @@ dados/tratados/  previsão de 13 semanas e teste da previsão
 dados/           banco SQLite já tratado
 sql/             8 consultas, uma por pergunta de negócio
 powerbi/         projeto do Power BI (.pbip), com modelo e relatório em texto
-scripts/         geração da base, limpeza, previsão, gráficos e conferência
+scripts/         geração da base, limpeza, previsão, gráficos, identidade visual e conferência
 docs/            números de conferência entre SQL e Power BI
 imagens/         prévias do painel e gráficos deste README
 ```
