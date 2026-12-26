@@ -84,7 +84,7 @@ As estimativas supõem o mesmo volume de vendas e compras de 2025. O prazo maior
 2. **Conferência com o banco:** o caixa calculado pelos títulos bate com o extrato no fim dos 24 meses. Foi essa conferência que confirmou a correção das 9 datas.
 3. **Consultas (SQL):** 8 perguntas de negócio em SQLite, com CTE, LAG, ROW_NUMBER, soma acumulada e consulta recursiva.
 4. **Previsão (Python):** chance de pagamento por dia de atraso, calculada para três grupos de clientes.
-5. **Modelo e painel (Power BI):** 2 tabelas fato principais, com relacionamentos ativos e inativos para as datas, 73 medidas DAX e 4 páginas.
+5. **Modelo e painel (Power BI):** 2 tabelas fato principais, com relacionamentos ativos e inativos para as datas, 76 medidas DAX e 4 páginas.
 
 As decisões de tratamento estão comentadas em [`scripts/montar_sqlite.py`](scripts/montar_sqlite.py) e nas etapas do Power Query. Usei IA como apoio na construção do código e do painel.
 

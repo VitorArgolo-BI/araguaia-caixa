@@ -3,9 +3,9 @@
   "name": "7d9a20b12a17e4efb9db",
   "position": {
     "x": 1050.7,
-    "y": 161.3,
+    "y": 160.0,
     "z": 14000,
-    "height": 21.3,
+    "height": 26.7,
     "width": 188.0,
     "tabOrder": 14000
   },
@@ -95,6 +95,19 @@
         }
       ],
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {

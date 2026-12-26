@@ -110,7 +110,7 @@ table _Medidas
 		formatString: #,0
 		displayFolder: 2 Caixa
 
-	/// Explica a mudança do caixa: resultado, aumento do que os clientes devem e mudança do que se deve a fornecedores.
+	/// Explica a mudança do caixa: resultado, aumento do que os clientes devem e mudança do que se deve a fornecedores. Mostrada em R$ mil.
 	measure 'Ponte do Caixa' =
 			VAR InicioDoPeriodo = MIN ( dCalendario[Data] )
 			VAR DiaAnterior =
@@ -128,7 +128,7 @@ table _Medidas
 			        3, EfeitoClientes,
 			        4, EfeitoFornecedores
 			    )
-		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		formatString: #,0,;-#,0,;0
 		displayFolder: 2 Caixa
 
 	/// Títulos emitidos e ainda não pagos na data-base.
@@ -194,7 +194,7 @@ table _Medidas
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 3 Carteira e inadimplência
 
-	/// Aging: carteira em aberto separada pelos dias de atraso.
+	/// Aging: carteira em aberto separada pelos dias de atraso. Mostrada em R$ mil.
 	measure 'Carteira por Faixa' =
 			VAR DataBase = [Data Base]
 			VAR DiasMin = MIN ( dFaixa[Mínimo] )
@@ -205,7 +205,7 @@ table _Medidas
 			        fReceber[Data de Vencimento] <= DataBase - DiasMin,
 			        fReceber[Data de Vencimento] >= DataBase - DiasMax
 			    )
-		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		formatString: #,0,;-#,0,;0
 		displayFolder: 3 Carteira e inadimplência
 
 	/// Atraso ponderado pelo valor dos títulos que venceram no período. Título em aberto conta o atraso até 31/12/2025.
@@ -466,14 +466,32 @@ table _Medidas
 		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
 		displayFolder: 1 Vendas e resultado
 
-	/// Vencido há mais de 30 dias, só para os 5 clientes que mais devem.
+	/// Vencido há mais de 30 dias, só para os 5 clientes que mais devem. Mostrado em R$ mil.
 	measure 'Vencido dos 5 Maiores' =
 			VAR Posicao =
 			    RANKX ( ALLSELECTED ( dClientes ), [Vencido há mais de 30 dias],, DESC )
 			RETURN
 			    IF ( HASONEVALUE ( dClientes[Cliente] ) && Posicao <= 5, [Vencido há mais de 30 dias] )
-		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		formatString: #,0,;-#,0,;0
 		displayFolder: 3 Carteira e inadimplência
+
+	/// Mesmo valor de Previsto pelo Vencimento, em R$ mil, para o rótulo caber na coluna.
+	measure 'Vencimento em R$ mil' =
+			[Previsto pelo Vencimento]
+		formatString: #,0,;-#,0,;0
+		displayFolder: 7 Aparência
+
+	/// Mesmo valor de Previsto pelo Comportamento, em R$ mil, para o rótulo caber na coluna.
+	measure 'Comportamento em R$ mil' =
+			[Previsto pelo Comportamento]
+		formatString: #,0,;-#,0,;0
+		displayFolder: 7 Aparência
+
+	/// Mesmo valor de Contas a Pagar Lançadas, em R$ mil, para o rótulo caber na coluna.
+	measure 'Contas em R$ mil' =
+			[Contas a Pagar Lançadas]
+		formatString: #,0,;-#,0,;0
+		displayFolder: 7 Aparência
 
 	/// O que deve entrar menos as contas já lançadas.
 	measure 'Diferença da Semana' =
@@ -484,19 +502,19 @@ table _Medidas
 	/// Parte positiva do saldo, para o gráfico de nível do caixa.
 	measure 'Caixa Acima de Zero' =
 			MAX ( [Saldo de Caixa], 0 )
-		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		formatString: #,0,;-#,0,;0
 		displayFolder: 7 Aparência
 
 	/// Parte negativa do saldo, para o gráfico de nível do caixa.
 	measure 'Caixa Abaixo de Zero' =
 			MIN ( [Saldo de Caixa], 0 )
-		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		formatString: #,0,;-#,0,;0
 		displayFolder: 7 Aparência
 
 	/// Marca no gráfico o dia em que os supermercados ganharam prazo.
 	measure 'Mudança de Prazo' =
 			IF ( MAX ( dCalendario[Data] ) = DATE ( 2025, 2, 3 ), [Saldo de Caixa] )
-		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		formatString: #,0,;-#,0,;0
 		displayFolder: 7 Aparência
 
 	/// Texto de apoio do cartão: caixa no ano anterior.

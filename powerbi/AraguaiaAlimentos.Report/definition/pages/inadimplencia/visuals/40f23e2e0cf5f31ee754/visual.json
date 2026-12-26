@@ -5,8 +5,8 @@
     "x": 32.0,
     "y": 86.7,
     "z": 5000,
-    "height": 64.0,
-    "width": 360.0,
+    "height": 80.0,
+    "width": 373.3,
     "tabOrder": 5000
   },
   "visual": {
@@ -107,6 +107,19 @@
         }
       ],
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {

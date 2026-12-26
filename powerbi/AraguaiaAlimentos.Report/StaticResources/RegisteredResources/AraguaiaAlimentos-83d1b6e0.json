@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.153.json",
-  "name": "AraguaiaAlimentos-5f2c9d41.json",
+  "name": "AraguaiaAlimentos-83d1b6e0.json",
   "dataColors": [
     "#2A66AE",
     "#B0213B",
@@ -503,6 +503,17 @@
                 "color": "#252423"
               }
             }
+          }
+        ]
+      }
+    },
+    "areaChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "strokeWidth": 3,
+            "lineChartType": "linear",
+            "areaShow": false
           }
         ]
       }

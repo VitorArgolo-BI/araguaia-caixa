@@ -41,6 +41,12 @@ table dCalendario
 		summarizeBy: none
 		sourceColumn: Mês/Ano
 
+	column 'Fim do Mês'
+		dataType: dateTime
+		formatString: mmm/yy
+		summarizeBy: none
+		sourceColumn: Fim do Mês
+
 	partition dCalendario = m
 		mode: import
 		source =
@@ -51,6 +57,7 @@ table dCalendario
 				    MesNumero = Table.AddColumn(Ano, "Mês Número", each Date.Month([Data]), Int64.Type),
 				    Mes = Table.AddColumn(MesNumero, "Mês", each {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"}{[Mês Número] - 1}, type text),
 				    AnoMes = Table.AddColumn(Mes, "Ano Mês Número", each [Ano] * 100 + [Mês Número], Int64.Type),
-				    MesAno = Table.AddColumn(AnoMes, "Mês/Ano", each [Mês] & "/" & Text.End(Text.From([Ano]), 2), type text)
+				    MesAno = Table.AddColumn(AnoMes, "Mês/Ano", each [Mês] & "/" & Text.End(Text.From([Ano]), 2), type text),
+				    FimDoMes = Table.AddColumn(MesAno, "Fim do Mês", each Date.EndOfMonth([Data]), type date)
 				in
-				    MesAno
+				    FimDoMes

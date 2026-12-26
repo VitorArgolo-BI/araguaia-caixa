@@ -5,7 +5,7 @@
     "x": 802.7,
     "y": 429.3,
     "z": 22000,
-    "height": 42.7,
+    "height": 56.0,
     "width": 36.0,
     "tabOrder": 22000
   },
@@ -95,6 +95,19 @@
         }
       ],
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
         {
           "properties": {
             "show": {

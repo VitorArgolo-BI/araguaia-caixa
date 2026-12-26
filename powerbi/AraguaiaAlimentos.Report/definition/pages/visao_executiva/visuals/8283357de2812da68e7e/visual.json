@@ -174,6 +174,20 @@
                 }
               }
             },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            },
             "strokeColor": {
               "solid": {
                 "color": {
@@ -182,13 +196,6 @@
                       "Value": "'#D8A73C'"
                     }
                   }
-                }
-              }
-            },
-            "areaShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },
@@ -238,6 +245,13 @@
                 }
               }
             },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            },
             "areaMatchStrokeColor": {
               "expr": {
                 "Literal": {
@@ -273,6 +287,20 @@
                 }
               }
             },
+            "areaShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            },
             "markerSize": {
               "expr": {
                 "Literal": {
@@ -295,13 +323,6 @@
                       "Value": "'#FFFFFF'"
                     }
                   }
-                }
-              }
-            },
-            "areaShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }
@@ -327,6 +348,13 @@
       "categoryAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -365,6 +393,13 @@
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "showAxisTitle": {
               "expr": {
                 "Literal": {
@@ -390,6 +425,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -404,7 +446,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "1D"
                 }
               }
             }
@@ -499,7 +541,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nível do caixa, dia a dia'"
+                  "Value": "'Nível do caixa, dia a dia, em R$ mil'"
                 }
               }
             },
@@ -589,7 +631,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nível do caixa, dia a dia'"
+                  "Value": "'Nível do caixa, dia a dia, em R$ mil'"
                 }
               }
             }

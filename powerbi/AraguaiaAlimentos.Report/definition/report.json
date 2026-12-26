@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "AraguaiaAlimentos-5f2c9d41.json",
+      "name": "AraguaiaAlimentos-83d1b6e0.json",
       "reportVersionAtImport": {
         "visual": "2.11.0",
         "report": "3.4.0",
@@ -37,8 +37,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "AraguaiaAlimentos-5f2c9d41.json",
-          "path": "AraguaiaAlimentos-5f2c9d41.json",
+          "name": "AraguaiaAlimentos-83d1b6e0.json",
+          "path": "AraguaiaAlimentos-83d1b6e0.json",
           "type": "CustomTheme"
         },
         {
@@ -47,8 +47,8 @@
           "type": "Image"
         },
         {
-          "name": "fundo-prazos-140575194104412.png",
-          "path": "fundo-prazos-140575194104412.png",
+          "name": "fundo-prazos-271556811148250.png",
+          "path": "fundo-prazos-271556811148250.png",
           "type": "Image"
         },
         {
@@ -57,8 +57,8 @@
           "type": "Image"
         },
         {
-          "name": "fundo-previsao-170160816161170.png",
-          "path": "fundo-previsao-170160816161170.png",
+          "name": "fundo-previsao-135038658049571.png",
+          "path": "fundo-previsao-135038658049571.png",
           "type": "Image"
         }
       ]
